@@ -1,0 +1,112 @@
+{
+	"info": {
+		"name": "API TodoCamisetas B2B",
+		"description": "Colección para consumir los servicios de gestión de inventario y clientes B2B.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Camisetas",
+			"item": [
+				{
+					"name": "Listar Camisetas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/camisetas",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8000",
+							"path": ["camisetas"]
+						}
+					}
+				},
+				{
+					"name": "Crear Camiseta",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titulo\": \"Camiseta Local 2026\",\n    \"club\": \"Selección Chilena\",\n    \"pais\": \"Chile\",\n    \"tipo\": \"Local\",\n    \"color\": \"Rojo\",\n    \"precio\": 45000,\n    \"detalles\": \"Edición Copa América\",\n    \"codigo_producto\": \"SCL2026L\",\n    \"cliente_id\": 1,\n    \"tallas_ids\": [1, 2, 3]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8000/camisetas",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8000",
+							"path": ["camisetas"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Clientes",
+			"item": [
+				{
+					"name": "Crear Cliente B2B",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre_comercial\": \"90minutos\",\n    \"rut\": \"76.555.444-3\",\n    \"direccion\": \"Providencia, Santiago\",\n    \"categoria\": \"Preferencial\",\n    \"contacto_nombre\": \"Carlos Pinto\",\n    \"contacto_correo\": \"compras@90minutos.cl\",\n    \"porcentaje_oferta\": 15.5\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8000/clientes",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8000",
+							"path": ["clientes"]
+						}
+					}
+				},
+				{
+					"name": "Listar Camisetas del Cliente (Tarea 5)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/clientes/1/camisetas",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8000",
+							"path": ["clientes", "1", "camisetas"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Reglas de Negocio",
+			"item": [
+				{
+					"name": "Calcular Precio Final Oferta (Tarea 6)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/camisetas/1/precio-final/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8000",
+							"path": ["camisetas", "1", "precio-final", "1"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
